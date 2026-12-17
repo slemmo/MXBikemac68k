@@ -1,0 +1,22 @@
+name: Mac 68k build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Physics and menu tests (on the PC)
+        run: make test ui-test
+      - name: Build MXBike for 68k Macs and make the disk image
+        run: make docker
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MXBike-Mac68k
+          path: |
+            build-mac/MXBike.bin
+            build/MXBike.dsk
