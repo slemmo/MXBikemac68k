@@ -1,0 +1,27 @@
+name: Basilisk Launcher
+
+on:
+  push:
+    paths:
+      - "tools/basilisk-launcher/**"
+      - ".github/workflows/basilisk-launcher.yml"
+  pull_request:
+    paths:
+      - "tools/basilisk-launcher/**"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build universal app
+        run: tools/basilisk-launcher/build.sh
+      - name: Zip
+        run: |
+          cd "tools/basilisk-launcher/build"
+          ditto -c -k --keepParent "Basilisk Launcher.app" "Basilisk-Launcher.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Basilisk-Launcher
+          path: tools/basilisk-launcher/build/Basilisk-Launcher.zip
